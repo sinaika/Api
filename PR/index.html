@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APIs: El Pegamento Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Nuevas fuentes más sobrias -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Diapositiva 1: Portada -->
+        <section class="slide violet-bg" id="slide1">
+            <div class="content">
+                <h1 class="animate-fade-in text-off-white">APIs: El Pegamento Digital</h1>
+                <h2 class="animate-slide-up text-light-gray">Conectando Aplicaciones y Servicios</h2>
+                <p class="author animate-zoom-in text-off-white">Campos Reyes Karol Vianey<br>
+                    Mendoza Velasquez Angel<br>
+                    Rodriguez Carreon Dulce Sinai<br>
+                    Quiroz Garcia Daniel Ulises<br>
+                    <h3>Programación en Redes<br>
+                    LIRD-401<br></h3>
+                    <h2><marquee>Universidad Tecnologica de Leon (UTL)</marquee></h2>
+                </p>
+            </div>
+            <div class="slide-image-background animate-pulse-border"></div>
+        </section>
+
+        <!-- Diapositiva 2: Agenda -->
+       <section class="slide blue-bg" id="slide2">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Agenda</h2>
+                <ul class="animate-list-items">
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> ¿Qué es una API?</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> Funciones Esenciales</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> ¿Cómo Funciona una API?</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> Tipos de APIs</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> Ejemplos en la Vida Diaria</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> Ventajas y Retos</li>
+                    <li><i class="fas fa-dot-circle icon-bullet text-accent-violet"></i> Conclusión</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Diapositiva 3: ¿Qué es una API? -->
+        <section class="slide green-bg" id="slide3">
+            <div class="content">
+                <h2 class="animate-fade-in text-dark-gray">¿Qué es una API?</h2>
+                <ul class="animate-list-items text-dark-gray">
+                    <li><i class="fas fa-cogs icon-bullet text-accent-blue"></i> Interfaz de Programación de Aplicaciones</li>
+                    <li><i class="fas fa-link icon-bullet text-accent-blue"></i> Conjunto de reglas, protocolos y herramientas que permite que diferentes softwares se comuniquen.</li>
+                    <li><i class="fas fa-bridge icon-bullet text-accent-blue"></i> Actúa como un puente para intercambiar datos y funcionalidades.</li>
+                </ul>
+                <h3 class="animate-slide-up text-dark-gray">Definiciones clave:</h3>
+                <ul class="animate-list-items delay-3 text-dark-gray">
+                    <li><i class="fas fa-lightbulb icon-bullet text-accent-blue"></i> "Conjunto de reglas que permite a los desarrolladores ahorrar tiempo al integrar datos y servicios existentes." - TechTarget (2024)</li>
+                    <li><i class="fas fa-hands-clapping icon-bullet text-accent-blue"></i> "El pegamento digital que conecta los sistemas de software." - Sycurio (s. f.)</li>
+                </ul>
+            </div>
+            <div class="image-overlay animate-rotate-in">
+                <img src="C:\Users\mendo\OneDrive\Escritorio\PR\Imagen 1.png" width="350" height="250" alt="API Concept" class="slide-image rotate-on-hover">
+            </div>
+        </section>
+
+        <!-- Diapositiva 4: Funciones Esenciales de una API -->
+        <section class="slide violet-bg" id="slide4">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Funciones Esenciales de una API</h2>
+                <ol class="animate-list-items text-off-white">
+                    <li><i class="fas fa-mask icon-bullet text-accent-green"></i> <strong>Abstracción:</strong> Oculta la complejidad interna.</li>
+                    <li><i class="fas fa-file-contract icon-bullet text-accent-green"></i> <strong>Contrato:</strong> Define cómo interactuar (qué pedir, qué se devuelve).</li>
+                    <li><i class="fas fa-handshake icon-bullet text-accent-green"></i> <strong>Interoperabilidad:</strong> Permite que sistemas diferentes colaboren.</li>
+                    <li><i class="fas fa-retweet icon-bullet text-accent-green"></i> <strong>Reutilización:</strong> Múltiples aplicaciones pueden usar los mismos servicios.</li>
+                </ol>
+            </div>
+            <div class="image-overlay small animate-scale-up-bounce">
+                <img src="C:\Users\mendo\OneDrive\Escritorio\PR\Imagen 2.png" width="350" height="250" alt="API Functions" class="slide-image float-animation">
+            </div>
+        </section>
+
+        <!-- Diapositiva 5: ¿Cómo Funciona una API? (Modelo Cliente-Servidor) -->
+        <section class="slide blue-bg" id="slide5">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">¿Cómo Funciona una API? (Modelo Cliente-Servidor)</h2>
+                <div class="flow-chart animate-flow-chart">
+                    <div class="flow-step client-step animate-jiggle text-dark-gray"><i class="fas fa-user-tie"></i> Cliente</div>
+                    <div class="flow-arrow text-off-white"><i class="fas fa-arrow-right text-accent-green"></i> Solicitud (Request)</div>
+                    <div class="flow-step api-step animate-jiggle text-dark-gray"><i class="fas fa-server"></i> API</div>
+                    <div class="flow-arrow text-off-white"><i class="fas fa-arrow-right text-accent-green"></i> Procesamiento</div>
+                    <div class="flow-step server-step animate-jiggle text-dark-gray"><i class="fas fa-database"></i> Servidor</div>
+                    <div class="flow-arrow reverse-arrow text-off-white"><i class="fas fa-arrow-left text-accent-violet"></i> Respuesta (Response)</div>
+                    <div class="flow-step api-step animate-jiggle text-dark-gray"><i class="fas fa-server"></i> API</div>
+                    <div class="flow-arrow reverse-arrow text-off-white"><i class="fas fa-arrow-left text-accent-violet"></i> Entrega</div>
+                    <div class="flow-step client-step animate-jiggle text-dark-gray"><i class="fas fa-user-tie"></i> Cliente</div>
+                </div>
+                <p class="animate-fade-in delay-5 text-off-white">Ejemplo: "Pagar con PayPal" en una tienda online.</p>
+                <img src="C:\Users\mendo\OneDrive\Escritorio\PR\paypal logo.webp" width="350" height="250" alt="API Functions" class="slide-image float-animation">
+            </div>
+        </section>
+
+        <!-- Diapositiva 6: Tipos de APIs (Por Accesibilidad) -->
+        <section class="slide green-bg" id="slide6">
+            <div class="content">
+                <h2 class="animate-fade-in text-dark-gray">Tipos de APIs (Por Accesibilidad)</h2>
+                <table class="animate-table-rows">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Uso Típico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-globe icon-table text-accent-violet"></i> Pública/Abierta</td>
+                            <td>Disponible para desarrolladores externos.</td>
+                            <td>Redes sociales, Mapas, Clima.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-user-friends icon-table text-accent-violet"></i> De Socio</td>
+                            <td>Compartida con socios comerciales.</td>
+                            <td>Integraciones B2B, Afiliados.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-lock icon-table text-accent-violet"></i> Interna/Privada</td>
+                            <td>Uso exclusivo dentro de una organización.</td>
+                            <td>Automatización de procesos internos.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-layer-group icon-table text-accent-violet"></i> Compuesta</td>
+                            <td>Combina múltiples APIs en una llamada.</td>
+                            <td>Microservicios, múltiples fuentes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Diapositiva 7: Tipos de APIs (Por Arquitectura) -->
+        <section class="slide violet-bg" id="slide7">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Tipos de APIs (Por Arquitectura)</h2>
+                <table class="animate-table-rows">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Características</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-server icon-table text-accent-green"></i> REST</td>
+                            <td>La más común. Ligera, usa HTTP (GET, POST, PUT, DELETE).</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-shield-alt icon-table text-accent-green"></i> SOAP</td>
+                            <td>Robusto y seguro. Usa XML. Ideal para entornos empresariales.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-cube icon-table text-accent-green"></i> GraphQL</td>
+                            <td>El cliente solicita solo los datos que necesita.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-rocket icon-table text-accent-green"></i> gRPC</td>
+                            <td>Alto rendimiento. Ideal para microservicios.</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-comments icon-table text-accent-green"></i> WebSockets</td>
+                            <td>Comunicación en tiempo real (ej: chats, juegos).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Diapositiva 8: Ejemplos Comunes en la Vida Diaria -->
+        <section class="slide blue-bg" id="slide8">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Ejemplos Comunes en la Vida Diaria</h2>
+                <ul class="animate-list-items text-off-white">
+                    <li><i class="fas fa-user-circle icon-bullet text-accent-violet"></i> Inicio de sesión universal: Usar tu cuenta de Google/Facebook en otras apps.</li>
+                    <li><i class="fas fa-credit-card icon-bullet text-accent-violet"></i> Pasarelas de pago: PayPal, Stripe.</li>
+                    <li><i class="fas fa-map-marked-alt icon-bullet text-accent-violet"></i> Mapas y navegación: Google Maps integrado en una app de delivery.</li>
+                    <li><i class="fas fa-plane icon-bullet text-accent-violet"></i> Comparadores de viajes: Agregan datos de aerolíneas y hoteles.</li>
+                    <li><i class="fas fa-smog icon-bullet text-accent-violet"></i> Internet de las Cosas (IoT): Tu termostato inteligente se comunica con tu phone.</li>
+                </ul>
+            </div>
+            <div class="image-overlay small animate-spin-y">
+                <img src="C:\Users\mendo\OneDrive\Escritorio\PR\Qué es una API y por qué es tan importante para la IA_ - AI Convolution.png" width="300" height="200" alt="IoT" class="slide-image">
+            </div>
+        </section>
+
+        <!-- Diapositiva 9: Ventajas del Uso de APIs -->
+        <section class="slide green-bg" id="slide9">
+            <div class="content">
+                <h2 class="animate-fade-in text-dark-gray">Ventajas del Uso de APIs</h2>
+                <div class="advantages-grid">
+                    <p class="animate-flip-in delay-1"><i class="fas fa-check-circle success-icon"></i> Eficiencia y Reutilización</p>
+                    <p class="animate-flip-in delay-2"><i class="fas fa-check-circle success-icon"></i> Integración e Interoperabilidad</p>
+                    <p class="animate-flip-in delay-3"><i class="fas fa-check-circle success-icon"></i> Agilidad y Escalabilidad</p>
+                    <p class="animate-flip-in delay-4"><i class="fas fa-check-circle success-icon"></i> Experiencia de Usuario Mejorada</p>
+                    <p class="animate-flip-in delay-5"><i class="fas fa-check-circle success-icon"></i> Nuevos Modelos de Negocio</p>
+                    <p class="animate-flip-in delay-6"><i class="fas fa-check-circle success-icon"></i> Seguridad y Control</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 10: Retos y Buenas Prácticas -->
+        <section class="slide violet-bg" id="slide10">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Retos y Buenas Prácticas</h2>
+                <ul class="animate-list-items text-off-white">
+                    <li><i class="fas fa-code-branch error-icon"></i> <strong>Versionado:</strong> Mantener la compatibilidad.</li>
+                    <li><i class="fas fa-book error-icon"></i> <strong>Documentación:</strong> Clara y con ejemplos.</li>
+                    <li><i class="fas fa-user-shield error-icon"></i> <strong>Seguridad:</strong> Autenticación (OAuth, tokens) y cifrado.</li>
+                    <li><i class="fas fa-exclamation-triangle error-icon"></i> <strong>Dependencias Externas:</strong> Riesgo por cambios en APIs de terceros.</li>
+                    <li><i class="fas fa-chart-line error-icon"></i> <strong>Monitoreo:</strong> Controlar rendimiento y consumo.</li>
+                </ul>
+            </div>
+            <div class="image-overlay small animate-scale-bounce">
+                <img src="C:\Users\mendo\OneDrive\Escritorio\PR\Imagen 3.png" width="350" height="250" alt="Challenges" class="slide-image spin-on-hover">
+            </div>
+        </section>
+
+        <!-- Diapositiva 11: Conclusión -->
+        <section class="slide blue-bg" id="slide11">
+            <div class="content">
+                <h2 class="animate-fade-in text-off-white">Conclusión</h2>
+                <ul class="animate-list-items text-off-white">
+                    <li><i class="fas fa-sitemap icon-bullet text-accent-green"></i> Las APIs son la columna vertebral del ecosistema digital.</li>
+                    <li><i class="fas fa-shield-alt icon-bullet text-accent-green"></i> Permiten una comunicación segura, eficiente y escalable.</li>
+                    <li><i class="fas fa-lightbulb icon-bullet text-accent-green"></i> Impulsan la innovación, integración y nuevos modelos de negocio.</li>
+                    <li><i class="fas fa-tools icon-bullet text-accent-green"></i> Su valor está en un diseño técnico sólido y una gestión estratégica.</li>
+                    <li><i class="fas fa-award icon-bullet text-accent-green"></i> Una API bien diseñada impulsa la transformación digital.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Diapositiva 12: ¡Gracias! -->
+        <section class="slide green-bg" id="slide12">
+            <div class="content">
+                <h1 class="animate-fade-in text-dark-gray">¡Gracias, por su atencion!</h1>
+                <p class="contact animate-zoom-in text-dark-gray">No hay preguntas</p>
+                <p class="contact-info animate-zoom-in delay-1 text-dark-gray">Transfieranos 5mil pesos y te pasara algo bonito, no rompas esta cadena.</p>
+            </div>
+            <div class="slide-image-background animate-swing"></div>
+        </section>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = 'none';
+                // Elimina todas las clases de animación para resetear el estado
+                slide.querySelectorAll('.animate-fade-in, .animate-slide-up, .animate-zoom-in, .animate-flip-in, .animate-rotate-in, .animate-pulse-border, .animate-scale-up-bounce, .animate-spin-y, .animate-scale-bounce, .animate-swing, .flow-step.animate-jiggle').forEach(el => {
+                    el.classList.remove('active');
+                });
+                slide.querySelectorAll('.animate-list-items li, .animate-table-rows tr, .flow-chart > div, .advantages-grid > p').forEach(el => {
+                    el.classList.remove('active');
+                });
+            });
+
+            const currentSlide = slides[index];
+            currentSlide.style.display = 'flex';
+
+            setTimeout(() => {
+                // Activa animaciones principales
+                currentSlide.querySelectorAll('.animate-fade-in, .animate-slide-up, .animate-zoom-in, .animate-flip-in, .animate-rotate-in, .animate-pulse-border, .animate-scale-up-bounce, .animate-spin-y, .animate-scale-bounce, .animate-swing').forEach(el => {
+                    el.classList.add('active');
+                });
+
+                // Animaciones escalonadas para listas, tablas, ventajas y flujo
+                currentSlide.querySelectorAll('.animate-list-items li, .animate-table-rows tr, .flow-chart > div, .advantages-grid > p, .flow-step.animate-jiggle').forEach((item, i) => {
+                    setTimeout(() => {
+                        item.classList.add('active');
+                    }, i * 150); // Retraso de 150ms entre cada elemento
+                });
+            }, 50);
+
+            currentSlideIndex = index;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+                showSlide(currentSlideIndex);
+            } else if (e.key === 'ArrowLeft') {
+                currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+/* ---------------------------------- */
+/* PALETA DE COLORES Y FUENTES SOBRIAS */
+/* ---------------------------------- */
+:root {
+    /* Morado */
+    --color-violet-dark: #6A1B9A; /* Deep Purple */
+    --color-violet-light: #9C27B0; /* Purple */
+    --color-accent-violet: #7B1FA2; /* Darker Purple for accents */
+
+    /* Azul */
+    --color-blue-dark: #1976D2; /* Blue */
+    --color-blue-light: #2196F3; /* Light Blue */
+    --color-accent-blue: #1565C0; /* Darker Blue for accents */
+
+    /* Verde */
+    --color-green-dark: #91E69B; /* Dark Green */
+    --color-green-light: #91CFCC; /* Green */
+    --color-accent-green: #91CFAB; /* Darker Green for accents */
+
+    /* Grises y Blanco Roto */
+    --color-off-white: #f5f5f5;
+    --color-light-gray: #e0e0e0;
+    --color-dark-gray: #424242; /* Principal para texto */
+    --color-medium-gray: #757575;
+
+    /* Fuentes */
+    --font-heading: 'Lato', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+/* Clases de texto para aplicar colores específicos */
+.text-violet { color: var(--color-violet-dark); }
+.text-light-blue { color: var(--color-blue-light); }
+.text-dark-blue { color: var(--color-blue-dark); }
+.text-light-green { color: var(--color-green-light); }
+.text-off-white { color: var(--color-off-white); }
+.text-dark-gray { color: var(--color-dark-gray); }
+.text-medium-gray { color: var(--color-medium-gray); }
+.text-light-gray { color: var(--color-light-gray); }
+
+.text-accent-violet { color: var(--color-accent-violet); }
+.text-accent-blue { color: var(--color-accent-blue); }
+.text-accent-green { color: var(--color-accent-green); }
+
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.presentation-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    box-sizing: border-box;
+    text-align: center;
+    color: var(--color-dark-gray); /* Color de texto por defecto */
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.8s ease-in-out;
+}
+
+.slide .content {
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    z-index: 2;
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Sutil sombra de texto */
+}
+/* Para fondos oscuros, la sombra de texto debe ser más fuerte */
+.violet-bg .content, .blue-bg .content {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+
+/* Fondos de diapositivas con los nuevos colores sobrios */
+.violet-bg { background: linear-gradient(135deg, var(--color-violet-light), var(--color-violet-dark)); color: var(--color-off-white); }
+.blue-bg { background: linear-gradient(135deg, var(--color-blue-light), var(--color-blue-dark)); color: var(--color-off-white); }
+.green-bg { background: linear-gradient(135deg, var(--color-green-light), var(--color-green-dark)); color: var(--color-dark-gray); }
+
+
+/* ---------------------------------- */
+/* ANIMACIONES BASE Y ESPECÍFICAS (Se mantienen las mismas animaciones) */
+/* ---------------------------------- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes flipIn { from { opacity: 0; transform: rotateX(-90deg) scale(0.8); } to { opacity: 1; transform: rotateX(0deg) scale(1); } }
+@keyframes rotateIn { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } to { opacity: 1; transform: rotate(0deg) scale(1); } }
+@keyframes pulseBorder {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+@keyframes scaleUpBounce {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+@keyframes spinY { from { opacity: 0; transform: rotateY(180deg) scale(0.5); } to { opacity: 1; transform: rotateY(0deg) scale(1); } }
+@keyframes jiggle {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+@keyframes swing {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(10deg); } /* Menos pronunciado */
+    40% { transform: rotate(-8deg); }
+    60% { transform: rotate(4deg); }
+    80% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Clases de animación genéricas (active se activa con JS) */
+.animate-fade-in { animation: fadeIn 1s ease-out forwards; opacity: 0; }
+.animate-slide-up { animation: slideUp 1s ease-out forwards; opacity: 0; }
+.animate-zoom-in { animation: zoomIn 1s ease-out forwards; opacity: 0; }
+.animate-flip-in { animation: flipIn 0.8s ease-out forwards; opacity: 0; }
+.animate-rotate-in { animation: rotateIn 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; opacity: 0;}
+.animate-pulse-border { animation: pulseBorder 2s infinite ease-out; }
+.animate-scale-up-bounce { animation: scaleUpBounce 1s ease-out forwards; opacity: 0; }
+.animate-spin-y { animation: spinY 1.2s ease-out forwards; opacity: 0; }
+.animate-scale-bounce { animation: scaleUpBounce 1s ease-out forwards; opacity: 0; }
+.animate-swing { animation: swing 2s ease-in-out infinite alternate; }
+.animate-jiggle { animation: jiggle 0.8s ease-in-out infinite; }
+
+
+/* Aplicar animaciones solo cuando la clase 'active' está presente */
+.animate-fade-in.active { opacity: 1; animation: fadeIn 1s ease-out forwards; }
+.animate-slide-up.active { opacity: 1; animation: slideUp 1s ease-out forwards; }
+.animate-zoom-in.active { opacity: 1; animation: zoomIn 1s ease-out forwards; }
+.animate-flip-in.active { opacity: 1; animation: flipIn 0.8s ease-out forwards; }
+.animate-rotate-in.active { opacity: 1; animation: rotateIn 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; }
+.animate-pulse-border.active { animation: pulseBorder 2s infinite ease-out; }
+.animate-scale-up-bounce.active { opacity: 1; animation: scaleUpBounce 1s ease-out forwards; }
+.animate-spin-y.active { opacity: 1; animation: spinY 1.2s ease-out forwards; }
+.animate-scale-bounce.active { opacity: 1; animation: scaleUpBounce 1s ease-out forwards; }
+.animate-swing.active { animation: swing 2s ease-in-out infinite alternate; }
+.animate-jiggle.active { animation: jiggle 0.8s ease-in-out infinite; }
+
+
+/* Delay para animaciones escalonadas */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1.0s; }
+.delay-6 { animation-delay: 1.2s; }
+
+/* Animación para ítems de lista y filas de tabla (controlada por JS) */
+.animate-list-items li,
+.animate-table-rows tr,
+.flow-chart > div,
+.advantages-grid > p {
+    opacity: 0;
+    transform: translateY(15px); /* Menos desplazamiento */
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.animate-list-items li.active,
+.animate-table-rows tr.active,
+.flow-chart > div.active,
+.advantages-grid > p.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------------------------------- */
+/* ESTILOS DE TEXTO CON LAS NUEVAS FUENTES */
+/* ---------------------------------- */
+h1 {
+    font-family: var(--font-heading);
+    font-size: 4.8em; /* Un poco más grande para impacto */
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 3em;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h3 {
+    font-family: var(--font-body);
+    font-size: 2.2em; /* Más grande */
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+p {
+    font-family: var(--font-body);
+    font-size: 1.5em; /* Más grande */
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 25px auto; /* Más margen */
+    max-width: 80%; /* Un poco más estrecho para legibilidad */
+    font-size: 1.4em; /* Más grande */
+    line-height: 1.9;
+}
+
+ul li, ol li {
+    margin-bottom: 18px; /* Más espacio entre ítems */
+    display: flex;
+    align-items: center;
+}
+
+.icon-bullet {
+    margin-right: 18px; /* Más espacio para el ícono */
+    font-size: 1.3em;
+}
+
+/* ---------------------------------- */
+/* CONTENEDORES DE IMÁGENES */
+/* ---------------------------------- */
+.image-overlay {
+    position: absolute;
+    bottom: 30px; /* Más espacio del borde */
+    right: 30px;
+    width: 220px; /* Tamaño ajustado */
+    height: 220px;
+    background-color: var(--color-off-white);
+    border-radius: 15px; /* Más sobrio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+     .img-izquierda {
+      float: left;
+      margin-right: 50px;
+    }
+    .img-derecha {
+      float: right;
+      margin-left: 50px;
+      }
